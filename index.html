@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>左浩 | ZUO HAO - 艺术家个人网站</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1a1a1a',
+            secondary: '#f5f5f5',
+            accent: '#e0e0e0',
+            dark: '#0a0a0a',
+            light: '#ffffff'
+          },
+          fontFamily: {
+            inter: ['Inter', 'sans-serif'],
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.5s ease-out forwards',
+            'slide-up': 'slideUp 0.6s ease-out forwards',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            slideUp: {
+              '0%': { opacity: '0', transform: 'translateY(20px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          }
+        },
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .text-balance {
+        text-wrap: balance;
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: #f1f1f1;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #ccc;
+        border-radius: 3px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: #888;
+      }
+    }
+    
+    /* Smooth scrolling for anchor links */
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    /* Hide sections by default */
+    .view-section {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.3s ease-in-out;
+    }
+    
+    .view-section.active {
+      display: block;
+      opacity: 1;
+    }
+
+    /* Exhibition Item Hover */
+    .exhibition-item {
+      transition: background-color 0.2s ease, padding-left 0.2s ease;
+    }
+    .exhibition-item:hover {
+      background-color: #f9fafb;
+      padding-left: 0.5rem;
+    }
+  </style>
+</head>
+<body class="font-inter bg-light text-primary antialiased selection:bg-primary selection:text-white flex flex-col min-h-screen">
+
+  <!-- Header/Navigation -->
+  <header class="fixed w-full top-0 z-50 transition-all duration-300 bg-white/90 backdrop-blur-md shadow-sm" id="navbar">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center py-5">
+        <a href="#" onclick="switchView('home'); window.scrollTo(0,0)" class="text-2xl font-semibold tracking-tight hover:opacity-70 transition-opacity">
+          左浩 <span class="text-sm opacity-60 font-normal ml-1">ZUO HAO</span>
+        </a>
+        
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex space-x-8 items-center">
+          <button onclick="switchView('home')" class="nav-btn text-sm hover:text-primary/70 transition-colors relative group py-1" data-target="home">
+            首页 <span class="text-xs opacity-60 block group-hover:translate-x-1 transition-transform">Home</span>
+            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
+          </button>
+          <button onclick="scrollToSection('portfolio')" class="nav-btn text-sm hover:text-primary/70 transition-colors relative group py-1">
+            精选作品 <span class="text-xs opacity-60 block group-hover:translate-x-1 transition-transform">Portfolio</span>
+          </button>
+          <button onclick="switchView('all-works'); window.scrollTo(0,0)" class="nav-btn text-sm hover:text-primary/70 transition-colors relative group py-1" data-target="all-works">
+            全部作品 <span class="text-xs opacity-60 block group-hover:translate-x-1 transition-transform">All Works</span>
+            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
+          </button>
+          <button onclick="scrollToSection('exhibitions')" class="nav-btn text-sm hover:text-primary/70 transition-colors relative group py-1">
+            展览 <span class="text-xs opacity-60 block group-hover:translate-x-1 transition-transform">Exhibitions</span>
+          </button>
+          <button onclick="scrollToSection('publications')" class="nav-btn text-sm hover:text-primary/70 transition-colors relative group py-1">
+            发表 <span class="text-xs opacity-60 block group-hover:translate-x-1 transition-transform">Publications</span>
+          </button>
+          <button onclick="scrollToSection('contact')" class="nav-btn text-sm hover:text-primary/70 transition-colors relative group py-1">
+            联系我 <span class="text-xs opacity-60 block group-hover:translate-x-1 transition-transform">Contact</span>
+          </button>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button class="md:hidden text-xl p-2 hover:bg-accent/20 rounded-full transition-colors" id="menu-toggle" aria-label="Toggle Menu">
+          <i class="fa fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="md:hidden hidden bg-white border-t border-accent/30 absolute w-full shadow-lg z-40" id="mobile-menu">
+      <div class="container mx-auto px-4 py-6 space-y-4 flex flex-col">
+        <button onclick="switchView('home'); toggleMobileMenu()" class="block text-left text-base hover:text-primary/70 transition-colors">首页 <span class="text-xs opacity-60 ml-2">Home</span></button>
+        <button onclick="scrollToSection('portfolio'); toggleMobileMenu()" class="block text-left text-base hover:text-primary/70 transition-colors">精选作品 <span class="text-xs opacity-60 ml-2">Portfolio</span></button>
+        <button onclick="switchView('all-works'); toggleMobileMenu()" class="block text-left text-base font-medium text-primary">全部作品 <span class="text-xs opacity-60 ml-2">All Works</span></button>
+        <button onclick="scrollToSection('exhibitions'); toggleMobileMenu()" class="block text-left text-base hover:text-primary/70 transition-colors">展览 <span class="text-xs opacity-60 ml-2">Exhibitions</span></button>
+        <button onclick="scrollToSection('publications'); toggleMobileMenu()" class="block text-left text-base hover:text-primary/70 transition-colors">发表 <span class="text-xs opacity-60 ml-2">Publications</span></button>
+        <button onclick="scrollToSection('contact'); toggleMobileMenu()" class="block text-left text-base hover:text-primary/70 transition-colors">联系我 <span class="text-xs opacity-60 ml-2">Contact</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow pt-24">
+    
+    <!-- ================= HOME VIEW ================= -->
+    <div id="view-home" class="view-section active">
+      
+      <!-- Hero Section -->
+      <section id="hero" class="py-16 md:py-24 animate-fade-in">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+              <!-- Artist Photo -->
+              <div class="order-2 md:order-1 animate-slide-up" style="animation-delay: 0.1s;">
+                <div class="relative group cursor-zoom-in" onclick="openImageViewer('ing/zuohaoz.jpg')">
+                  <img src="ing/zuohaoz.jpg" 
+                       alt="Artist Portrait"
+                       onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjUwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjVmNWY1Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkltYWdlIE5vdCBGb3VuZDwvdGV4dD48L3N2Zz4='"
+                       class="w-full h-auto object-cover shadow-lg transition-transform duration-500 group-hover:scale-[1.02]">
+                  <div class="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors pointer-events-none"></div>
+                  <div class="absolute -bottom-4 -right-4 bg-white p-4 rounded-lg shadow-md border border-accent/30 pointer-events-none">
+                    <p class="text-sm font-medium">b. 2000, 重庆 <span class="text-xs opacity-70">Chongqing</span></p>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Artist Info -->
+              <div class="order-1 md:order-2 animate-slide-up" style="animation-delay: 0.2s;">
+                <h1 class="text-[clamp(2.5rem,6vw,4.5rem)] font-light leading-tight text-balance mb-6">
+                  左浩 <br class="hidden sm:block"><span class="text-[clamp(1.5rem,4vw,2.5rem)] opacity-80 mt-2 block">ZUO HAO</span>
+                </h1>
+                <p class="text-[clamp(1rem,2vw,1.25rem)] text-primary/70 leading-relaxed mb-6">
+                  当代艺术家 <span class="text-xs opacity-70">Contemporary Artist</span>
+                </p>
+                <div class="space-y-4 mb-8 text-primary/80 leading-relaxed">
+                  <p>
+                    2000年生于中国重庆，职业艺术家，作品主要以架上绘画、装置、行为为主，主要关注图像、符号、观看。
+                  </p>
+                  <p class="text-sm italic opacity-80">
+                    Born in Chongqing in 2000, Zuo Hao is a professional artist whose work primarily focuses on painting, installation, and performance art, with particular attention to images, symbols, and modes of viewing.
+                  </p>
+                  <p>
+                    他的创作探索视觉语言的边界，通过对日常图像的重构与转译，揭示当代文化中的视觉消费与身份建构。
+                  </p>
+                </div>
+                <button onclick="scrollToSection('portfolio')" class="inline-block border border-primary px-8 py-3 text-sm hover:bg-primary hover:text-light transition-colors duration-300">
+                  查看作品集 <span class="text-xs opacity-70 ml-1">View Portfolio</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Portfolio Section -->
+      <section id="portfolio" class="py-20 bg-secondary">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16">
+            <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-light mb-4">精选作品 <span class="text-[clamp(1rem,2vw,1.5rem)] opacity-70">Featured Works</span></h2>
+          </div>
+          
+          <!-- Featured Grid (Hardcoded subset for design control) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="featured-grid">
+            <!-- Javascript will populate featured items here based on IDs -->
+          </div>
+          
+          <div class="text-center mt-12">
+            <button onclick="switchView('all-works'); window.scrollTo(0,0)" class="inline-block border border-primary px-8 py-3 text-sm hover:bg-primary hover:text-light transition-colors duration-300">
+              查看全部作品 <span class="text-xs opacity-70 ml-1">View All Works</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Exhibitions Section -->
+      <section id="exhibitions" class="py-20">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-12">
+            <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-light mb-4">展览 <span class="text-[clamp(1rem,2vw,1.5rem)] opacity-70">Exhibitions</span></h2>
+          </div>
+          
+          <div class="max-w-3xl mx-auto space-y-10">
+            <!-- Solo Exhibitions -->
+            <section>
+              <h3 class="text-lg font-bold mb-6 text-gray-900 flex items-center">
+                <span class="inline-block w-2 h-2 bg-primary rounded-full mr-3"></span>
+                个展 / Solo Exhibitions
+              </h3>
+              <div class="space-y-1">
+                <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 py-3 border-b border-gray-100 exhibition-item">
+                  <span class="text-sm font-bold text-gray-500 w-12 shrink-0">2025</span>
+                  <span class="text-sm text-gray-800 flex-1 font-medium">Alienation</span>
+                  <span class="text-xs text-gray-400 sm:text-right">未知空间 / Unknown Space，苏州</span>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 py-3 border-b border-gray-100 exhibition-item">
+                  <span class="text-sm font-bold text-gray-500 w-12 shrink-0">2023</span>
+                  <span class="text-sm text-gray-800 flex-1 font-medium">左浩个人展 / Zuo Hao Solo Exhibition</span>
+                  <span class="text-xs text-gray-400 sm:text-right">肯达美术馆 / Kenda Art Museum</span>
+                </div>
+              </div>
+            </section>
+            
+            <!-- Group Exhibitions -->
+            <section>
+              <h3 class="text-lg font-bold mb-6 text-gray-900 flex items-center">
+                <span class="inline-block w-2 h-2 bg-primary rounded-full mr-3"></span>
+                联展 / Group Exhibitions
+              </h3>
+              <div class="space-y-1">
+                <!-- Data populated via JS or static below -->
+                <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 py-3 border-b border-gray-100 exhibition-item">
+                  <span class="text-sm font-bold text-gray-500 w-12 shrink-0">2025</span>
+                  <span class="text-sm text-gray-800 flex-1">不期而遇 / Unexpected Encounters</span>
+                  <span class="text-xs text-gray-400 sm:text-right">冇花艺廊，景德镇</span>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 py-3 border-b border-gray-100 exhibition-item">
+                  <span class="text-sm font-bold text-gray-500 w-12 shrink-0">2024</span>
+                  <span class="text-sm text-gray-800 flex-1">游园时空 / Garden Time and Space</span>
+                  <span class="text-xs text-gray-400 sm:text-right">未知之旅艺术空间，苏州</span>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 py-3 border-b border-gray-100 exhibition-item">
+                  <span class="text-sm font-bold text-gray-500 w-12 shrink-0">2023</span>
+                  <span class="text-sm text-gray-800 flex-1">未知下一站 / Unknown Next Stop</span>
+                  <span class="text-xs text-gray-400 sm:text-right">未知之旅艺术空间，苏州</span>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 py-3 border-b border-gray-100 exhibition-item">
+                  <span class="text-sm font-bold text-gray-500 w-12 shrink-0">2023</span>
+                  <span class="text-sm text-gray-800 flex-1">乏味的高雅 / Boring Elegance</span>
+                  <span class="text-xs text-gray-400 sm:text-right">派艺术空间，上海</span>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 py-3 border-b border-gray-100 exhibition-item">
+                  <span class="text-sm font-bold text-gray-500 w-12 shrink-0">2022</span>
+                  <span class="text-sm text-gray-800 flex-1">首届大河艺术开放展</span>
+                  <span class="text-xs text-gray-400 sm:text-right">和中美术馆，郑州</span>
+                </div>
+                 <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 py-3 border-b border-gray-100 exhibition-item">
+                  <span class="text-sm font-bold text-gray-500 w-12 shrink-0">2022</span>
+                  <span class="text-sm text-gray-800 flex-1">第四届大艺家夏季展</span>
+                  <span class="text-xs text-gray-400 sm:text-right">特想艺术空间，成都</span>
+                </div>
+                 <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 py-3 border-b border-gray-100 exhibition-item">
+                  <span class="text-sm font-bold text-gray-500 w-12 shrink-0">2022</span>
+                  <span class="text-sm text-gray-800 flex-1">腾挪之民 / Nomadic Citizens</span>
+                  <span class="text-xs text-gray-400 sm:text-right">美颂画廊，北京</span>
+                </div>
+                 <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 py-3 border-b border-gray-100 exhibition-item">
+                  <span class="text-sm font-bold text-gray-500 w-12 shrink-0">2021</span>
+                  <span class="text-sm text-gray-800 flex-1">大艺家当代 / Great Artist Contemporary</span>
+                  <span class="text-xs text-gray-400 sm:text-right">Polis Space艺术空间，上海</span>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- Publications Section -->
+      <section id="publications" class="py-20 bg-secondary">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16">
+            <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-light mb-4">发表 <span class="text-[clamp(1rem,2vw,1.5rem)] opacity-70">Publications</span></h2>
+            <p class="text-primary/70 max-w-2xl mx-auto">著作、论文与媒体报道</p>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            <!-- Publication 1 -->
+            <div class="bg-white p-8 border border-accent/30 cursor-pointer hover:shadow-lg transition-all duration-300 hover:-translate-y-1" onclick="showPublicationDetail('managed-viewing')">
+              <span class="text-xs font-bold tracking-wider text-primary/50 uppercase mb-2 block">系列作品</span>
+              <h3 class="text-xl font-medium mt-1 mb-4">《Alienation》</h3>
+              <p class="text-sm text-primary/80 mb-4 font-medium">在异化中寻找另一种生命形式</p>
+              <p class="text-sm text-primary/60 leading-relaxed line-clamp-4">
+                探讨事物在交互中脱离原初属性、生成新存在方式的动态过程...
+              </p>
+              <div class="mt-6 pt-4 border-t border-gray-100 text-xs text-primary/50">点击阅读详情 <i class="fa fa-arrow-right ml-1"></i></div>
+            </div>
+            
+            <!-- Publication 2 -->
+            <div class="bg-white p-8 border border-accent/30 cursor-pointer hover:shadow-lg transition-all duration-300 hover:-translate-y-1" onclick="showPublicationDetail('managed-viewing')">
+              <span class="text-xs font-bold tracking-wider text-primary/50 uppercase mb-2 block">创作随笔</span>
+              <h3 class="text-xl font-medium mt-1 mb-4">《被管理的观看》</h3>
+              <p class="text-sm text-primary/80 mb-4 font-medium">关于图像组织与视觉规则的思考</p>
+              <p class="text-sm text-primary/60 leading-relaxed line-clamp-4">
+                探讨当代高度屏幕化与数据化视觉环境中，观看如何从自然经验转化为被屏幕界面、算法共同塑造的行为...
+              </p>
+              <div class="mt-6 pt-4 border-t border-gray-100 text-xs text-primary/50">点击阅读详情 <i class="fa fa-arrow-right ml-1"></i></div>
+            </div>
+            
+            <!-- Publication 3 -->
+            <div class="bg-white p-8 border border-accent/30 cursor-pointer hover:shadow-lg transition-all duration-300 hover:-translate-y-1" onclick="showPublicationDetail('interrupted-viewing')">
+              <span class="text-xs font-bold tracking-wider text-primary/50 uppercase mb-2 block">创作随笔</span>
+              <h3 class="text-xl font-medium mt-1 mb-4">《被切断的观看》</h3>
+              <p class="text-sm text-primary/80 mb-4 font-medium">关于非线性叙事的实践</p>
+              <p class="text-sm text-primary/60 leading-relaxed line-clamp-4">
+                讨论当代碎片化视觉经验下，观看如何被打断、干扰与不断转移，以及如何将这种真实的观看状态融入绘画创作...
+              </p>
+              <div class="mt-6 pt-4 border-t border-gray-100 text-xs text-primary/50">点击阅读详情 <i class="fa fa-arrow-right ml-1"></i></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16">
+            <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-light mb-4">联系我 <span class="text-[clamp(1rem,2vw,1.5rem)] opacity-70">Contact</span></h2>
+            <p class="text-primary/70 max-w-2xl mx-auto">对于展览、收藏或合作意向，请通过以下方式联系</p>
+          </div>
+          
+          <div class="max-w-2xl mx-auto space-y-8">
+            <div class="flex items-start">
+              <div class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center mr-4 shrink-0">
+                 <i class="fa fa-map-marker text-primary/80"></i>
+              </div>
+              <div>
+                <h4 class="font-medium mb-1">代理</h4>
+                <p class="text-primary/70">未知之旅艺术 <span class="text-xs opacity-70 block">Unknown Journey Art</span></p>
+              </div>
+            </div>
+            <div class="flex items-start">
+              <div class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center mr-4 shrink-0">
+                 <i class="fa fa-envelope text-primary/80"></i>
+              </div>
+              <div>
+                <h4 class="font-medium mb-1">邮箱</h4>
+                <p class="text-primary/70">1183426055@qq.com<br>haozuo99@gmail.com</p>
+              </div>
+            </div>
+            <div class="flex items-start">
+              <div class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center mr-4 shrink-0">
+                 <i class="fa fa-instagram text-primary/80"></i>
+              </div>
+              <div>
+                <h4 class="font-medium mb-1">社交媒体</h4>
+                <p class="text-primary/70">Instagram：haozuo99<br>小红书：18943176849</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= ALL WORKS VIEW ================= -->
+    <div id="view-all-works" class="view-section pt-10 pb-20 bg-secondary min-h-screen">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 animate-fade-in">
+          <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-light mb-4 tracking-tight">
+            全部作品集 
+            <span class="block text-[clamp(1.2rem,3vw,2rem)] opacity-60 mt-2 font-normal">All Works Collection</span>
+          </h1>
+          <p class="text-primary/70 max-w-2xl mx-auto text-lg leading-relaxed">
+            
+          </p>
+        </div>
+        
+        <!-- Gallery Grid (Generated by JS) -->
+        <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+          <!-- Items injected via JS -->
+        </div>
+        
+        <div class="text-center mt-20 animate-fade-in">
+          <button onclick="switchView('home'); window.scrollTo(0,0)" class="inline-flex items-center border border-primary px-8 py-3 text-sm hover:bg-primary hover:text-light transition-all duration-300 group rounded-sm">
+            <i class="fa fa-arrow-left mr-2 group-hover:-translate-x-1 transition-transform"></i>
+            返回主页 <span class="text-xs opacity-70 ml-2">Back to Home</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PUBLICATION DETAIL VIEW ================= -->
+    <div id="view-publication-detail" class="view-section pt-10 pb-20 container mx-auto px-4 sm:px-6 lg:px-8">
+       <div class="max-w-4xl mx-auto animate-slide-up">
+        <!-- Back Button -->
+        <button onclick="switchView('home'); setTimeout(() => scrollToSection('publications'), 100)" class="inline-flex items-center text-sm text-primary/70 hover:text-primary mb-8 transition-colors group">
+          <i class="fa fa-arrow-left mr-2 group-hover:-translate-x-1 transition-transform"></i> 返回发表页面
+        </button>
+        
+        <!-- Managed Viewing Content -->
+        <div id="pub-managed-viewing" class="publication-content hidden">
+          <h1 class="text-[clamp(2rem,4vw,3rem)] font-light mb-2">被管理的观看</h1>
+          <p class="text-xl opacity-70 mb-8 font-light italic">Managed Viewing</p>
+          
+          <div class="prose prose-lg max-w-none text-primary/80 space-y-6">
+            <p>我的创作始终围绕"观看"这一行为展开。我更关注图像如何被组织、观看被引导被切割，而不仅仅是图像本身所呈现的内容。在当代高度屏幕化与数据化的视觉环境中，观看已经逐渐从一种自然经验转化为被屏幕界面、算法、公共符号与视觉规则共同塑造的行为。</p>
+            <p>我的作品大量使用具有公共识别性的图像母题，例如动画片里的鱼、各种形式的马、游戏，拳击、剑、火焰、神兽、春联、警示标识以及游戏中的生命值符号。这些图像在原有文化语境中都具有明确意义，但在绘画中，我会有意打破它们原本的叙事功能，使其脱离固定语境，被重新置入新的图像结构中。</p>
+            <p class="font-medium text-primary">《Fight!》中，拳击手、巨大化的拳头、火焰与游戏血条被共同压缩进界面式画面中，真实身体与数字化规则产生冲突。</p>
+            <p class="font-medium text-primary">《禁止入内》则通过铁丝网、警示符号、狼、像素头像与香烟包装等公共图像，共同构成一个关于"禁止"的视觉系统。</p>
+            <p>我的作品始终强调"界面化"的观看方式。画面中的几何切割、线性分割、窗口结构与图层叠加，都受到数字屏幕与信息界面的影响。线条不再只是构图元素，而是一种划分观看路径的管理工具。</p>
+          </div>
+          
+          <div class="mt-12 pt-8 border-t border-accent/30">
+            <h2 class="text-xl font-medium mb-6">相关作品 <span class="text-sm opacity-70 font-normal">Related Works</span></h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="related-works-managed">
+               <!-- Injected via JS -->
+            </div>
+          </div>
+        </div>
+        
+        <!-- Interrupted Viewing Content -->
+        <div id="pub-interrupted-viewing" class="publication-content hidden">
+          <h1 class="text-[clamp(2rem,4vw,3rem)] font-light mb-2">被切断的观看：关于非线性叙事的实践</h1>
+          <p class="text-xl opacity-70 mb-8 font-light italic">Interrupted Viewing: On the Practice of Non-Linear Narrative</p>
+          
+          <div class="prose prose-lg max-w-none text-primary/80 space-y-6">
+            <p>我的作品一直在讨论"怎么看"这件事。相比完整、清晰的叙事，我更在意观看被打断、被干扰、被不断转移的状态。我们的视觉经验其实已经很难长时间停留在一张图像上了，我们每天都在刷短视频、切换页面、滑动信息流，视觉经验变得越来越碎片化。</p>
+            <p>所以在我的画面中，经常会出现游戏界面、网格、扫描线、符号、文字、按钮、像素图像这些东西。它们不仅是视觉元素，更像一种"观看障碍"。</p>
+            <p class="font-medium text-primary">《烂俗春天》里那些倾斜的线条，其实也在干扰观看。原本柔软、浪漫的花卉图像，被一种像屏幕噪点一样的节奏不断打散。</p>
+            <p class="font-medium text-primary">《界限》中，蜂窝状结构覆盖主体，主体慢慢变得像数据、像图层，红色线条则像系统里的错误提示，让画面一直处于不稳定状态。</p>
+            <p>对我来说，绘画不只是"给人看"的图像，它更像是在模拟一种观看过程。那些遮挡、断裂、覆盖和漂浮的符号，其实都在提醒观众：今天的观看已经不再是线性的。</p>
+          </div>
+          
+           <div class="mt-12 pt-8 border-t border-accent/30">
+            <h2 class="text-xl font-medium mb-6">相关作品 <span class="text-sm opacity-70 font-normal">Related Works</span></h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="related-works-interrupted">
+               <!-- Injected via JS -->
+            </div>
+          </div>
+        </div>
+
+         <!-- Alienation Series Content -->
+        <div id="pub-alienation-series" class="publication-content hidden">
+          <h1 class="text-[clamp(2rem,4vw,3rem)] font-light mb-2">《Alienation》</h1>
+          <p class="text-xl opacity-70 mb-8 font-light italic">在异化中寻找另一种生命形式</p>
+          
+          <div class="prose prose-lg max-w-none text-primary/80 space-y-6">
+             <p>《Alienation》系列是我对当代人在数字时代生存状态的深度思考。这个系列探讨了事物在交互中脱离原初属性、生成新存在方式的动态过程。在高度数字化和虚拟化的今天，我们的身份、关系和感知都在经历着深刻的异化。</p>
+             <p>"异化"一词在这里不仅指疏离或陌生化，更是一种创造性的转化过程。就像生物在适应新环境时会发生变异，数字时代的人类也在与技术、媒介和虚拟空间的互动中不断重塑自我。</p>
+             <p>在创作手法上，我采用了多种媒介的混合使用，包括传统绘画、数字图像处理和装置艺术。通过这种方式，我试图在作品中创造出一种介于现实与虚拟、传统与现代之间的模糊地带。</p>
+          </div>
+          
+           <div class="mt-12 pt-8 border-t border-accent/30">
+            <h2 class="text-xl font-medium mb-6">相关作品 <span class="text-sm opacity-70 font-normal">Related Works</span></h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="related-works-alienation">
+               <!-- Injected via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-12 border-t border-accent/30 bg-white mt-auto">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+        <a href="#" onclick="switchView('home'); window.scrollTo(0,0)" class="text-xl font-semibold hover:opacity-70 transition-opacity">
+          左浩 <span class="text-sm opacity-70 font-normal">ZUO HAO</span>
+        </a>
+        <div class="text-sm text-primary/70 text-center md:text-right">
+          <p>© 2025 左浩艺术工作室 <span class="text-xs opacity-70 mx-1">|</span> Zuo Hao Art Studio</p>
+          <p class="text-xs mt-1">保留所有权利. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Image Viewer Modal (Full Screen) -->
+  <div id="imageViewer" class="fixed inset-0 z-[100] hidden transition-opacity duration-300 opacity-0">
+    <div class="absolute inset-0 bg-black/95 backdrop-blur-sm" onclick="closeImageViewer()"></div>
+    <button class="absolute top-6 right-6 text-white/80 hover:text-white transition-colors z-20 text-4xl p-2" onclick="event.stopPropagation(); closeImageViewer()" aria-label="Close Viewer">
+      <i class="fa fa-times"></i>
+    </button>
+    <div class="relative w-full h-full flex items-center justify-center p-4" onclick="closeImageViewer()">
+      <img id="viewerImage" src="" alt="Artwork Full Size" class="max-w-full max-h-[90vh] object-contain shadow-2xl" onclick="event.stopPropagation()">
+    </div>
+  </div>
+
+  <!-- Artwork Detail Modal -->
+  <div id="artworkModal" class="fixed inset-0 z-[60] hidden transition-opacity duration-300 opacity-0">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeArtworkModal()"></div>
+    <div class="absolute inset-0 flex items-center justify-center p-4 pointer-events-none">
+      <div class="bg-white w-full max-w-6xl max-h-[90vh] overflow-y-auto custom-scrollbar relative pointer-events-auto shadow-2xl transform scale-95 transition-transform duration-300" id="modalContent">
+        
+        <button class="sticky top-4 float-right mr-4 mt-4 text-primary/50 hover:text-primary transition-colors z-30 bg-white/80 rounded-full p-2 backdrop-blur shadow-sm" onclick="closeArtworkModal()" aria-label="Close Modal">
+          <i class="fa fa-times text-2xl"></i>
+        </button>
+        
+        <!-- Navigation Buttons -->
+        <button id="prevArtworkBtn" class="hidden absolute left-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-primary p-4 rounded-full shadow-xl transition-all z-20 group hover:scale-110" onclick="navigateArtwork(-1)">
+          <i class="fa fa-chevron-left text-xl group-hover:-translate-x-0.5 transition-transform"></i>
+        </button>
+        <button id="nextArtworkBtn" class="hidden absolute right-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-primary p-4 rounded-full shadow-xl transition-all z-20 group hover:scale-110" onclick="navigateArtwork(1)">
+          <i class="fa fa-chevron-right text-xl group-hover:translate-x-0.5 transition-transform"></i>
+        </button>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 min-h-[500px]">
+          <!-- Artwork Image Area -->
+          <div class="bg-secondary flex items-center justify-center p-8 md:p-12 relative group">
+             <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9IiNjY2MiIG9wYWNpdHk9IjAuMiIvPjwvc3ZnPg==')] opacity-30"></div>
+            <img id="modalImage" src="" alt="Artwork" class="max-w-full max-h-[60vh] md:max-h-[70vh] object-contain shadow-lg cursor-zoom-in transition-transform duration-500" onclick="openImageViewer(this.src)" title="点击查看大图">
+          </div>
+          
+          <!-- Artwork Info Area -->
+          <div class="flex flex-col justify-center p-8 md:p-12 lg:p-16 bg-white">
+            <div class="mb-8 border-b border-accent pb-6">
+              <h2 id="modalTitle" class="text-3xl md:text-4xl font-light mb-2 text-primary"></h2>
+              <p id="modalEnglishTitle" class="text-xl md:text-2xl opacity-60 font-light italic"></p>
+            </div>
+            
+            <div class="space-y-6 text-lg">
+              <div class="grid grid-cols-3 gap-4">
+                <h3 class="text-sm font-medium text-primary/50 uppercase tracking-wider col-span-1">媒介 <span class="normal-case opacity-70 text-xs block mt-1">Medium</span></h3>
+                <p id="modalMedium" class="col-span-2 text-primary/90"></p>
+              </div>
+              
+              <div class="grid grid-cols-3 gap-4">
+                <h3 class="text-sm font-medium text-primary/50 uppercase tracking-wider col-span-1">尺寸 <span class="normal-case opacity-70 text-xs block mt-1">Dimensions</span></h3>
+                <p id="modalDimensions" class="col-span-2 text-primary/90"></p>
+              </div>
+              
+              <div class="grid grid-cols-3 gap-4">
+                <h3 class="text-sm font-medium text-primary/50 uppercase tracking-wider col-span-1">年份 <span class="normal-case opacity-70 text-xs block mt-1">Year</span></h3>
+                <p id="modalYear" class="col-span-2 text-primary/90"></p>
+              </div>
+              
+              <div class="grid grid-cols-3 gap-4">
+                <h3 class="text-sm font-medium text-primary/50 uppercase tracking-wider col-span-1">系列 <span class="normal-case opacity-70 text-xs block mt-1">Series</span></h3>
+                <p id="modalSeries" class="col-span-2 text-primary/90"></p>
+              </div>
+            </div>
+
+            <div class="mt-12 pt-6 border-t border-accent/30">
+               <p class="text-xs text-primary/40">点击左侧图片可查看高清细节 / Click image for high-res details</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- Data Source ---
+    const artworksData = [
+      {
+        id: 'artwork1',
+        title: '烂俗春天',
+        englishTitle: 'Kitsch Spring',
+        image: 'ing/lansuchutian112.jpg',
+        medium: '布面综合材料 <span class="text-sm opacity-70">Mixed Media on Canvas</span>',
+        dimensions: '70 × 100 cm',
+        year: '2025',
+        series: '无题系列 <span class="text-sm opacity-70">Untitled Series</span>'
+      },
+      {
+        id: 'artwork2',
+        title: '剑',
+        englishTitle: 'Sword',
+        image: 'ing/jian.jpg',
+        medium: '布面综合材料 <span class="text-sm opacity-70">Mixed Media on Canvas</span>',
+        dimensions: '140 × 100 cm',
+        year: '2026',
+        series: '无题系列 <span class="text-sm opacity-70">Untitled Series</span>'
+      },
+      {
+        id: 'artwork3',
+        title: '似梦似幻4',
+        englishTitle: 'Dreamlike 4',
+        image: 'ing/shimengshihuan4.jpg',
+        medium: '布面油画 <span class="text-sm opacity-70">Oil on Canvas</span>',
+        dimensions: '120 × 120 cm',
+        year: '2023',
+        series: '似梦似幻系列 <span class="text-sm opacity-70">Dreamlike Series</span>'
+      },
+      {
+        id: 'artwork4',
+        title: '珠光宝器7',
+        englishTitle: 'Jeweled Treasure 7',
+        image: 'ing/zhuguangbaipi7.jpg',
+        medium: '布面油画 <span class="text-sm opacity-70">Oil on Canvas</span>',
+        dimensions: '70 × 70 cm',
+        year: '2022',
+        series: '珠光宝器系列 <span class="text-sm opacity-70">Jeweled Treasure Series</span>'
+      },
+      {
+        id: 'artwork5',
+        title: '可爱的骨头2',
+        englishTitle: 'Lovely Bones 2',
+        image: 'ing/keaidegut2.jpg',
+        medium: '布面油画 <span class="text-sm opacity-70">Oil on Canvas</span>',
+        dimensions: '100 × 120 cm',
+        year: '2022',
+        series: '可爱的骨头系列 <span class="text-sm opacity-70">Lovely Bones Series</span>'
+      },
+      {
+        id: 'artwork6',
+        title: 'Alienation 1',
+        englishTitle: '',
+        image: 'ing/Alienation 1.jpg',
+        medium: '布面丙烯 <span class="text-sm opacity-70">Acrylic on Canvas</span>',
+        dimensions: '70 × 110 cm',
+        year: '2024',
+        series: 'Alienation系列 <span class="text-sm opacity-70">Alienation Series</span>'
+      },
+      {
+        id: 'artwork7',
+        title: '塑料时代11',
+        englishTitle: 'Plastic Age 11',
+        image: 'ing/shuliaoshidai11.jpg',
+        medium: '布面丙烯 <span class="text-sm opacity-70">Acrylic on Canvas</span>',
+        dimensions: '60 × 50 cm',
+        year: '2024',
+        series: '塑料时代系列 <span class="text-sm opacity-70">Plastic Age Series</span>'
+      },
+      {
+        id: 'artwork8',
+        title: '肉身的异化 3',
+        englishTitle: 'Physical Alienation 3',
+        image: 'ing/roushideyihua3.jpg',
+        medium: '布面丙烯 <span class="text-sm opacity-70">Acrylic on Canvas</span>',
+        dimensions: '50 × 60 cm',
+        year: '2024',
+        series: '肉身的异化系列 <span class="text-sm opacity-70">Physical Alienation Series</span>'
+      },
+      {
+        id: 'artwork9',
+        title: '拟像·肉',
+        englishTitle: 'Simulacrum·Flesh',
+        image: 'ing/lixingrou.jpg',
+        medium: '布面综合材料 <span class="text-sm opacity-70">Mixed Media on Canvas</span>',
+        dimensions: '80 × 120 cm',
+        year: '2025',
+        series: '拟像系列 <span class="text-sm opacity-70">Simulacrum Series</span>'
+      },
+      {
+        id: 'artwork10',
+        title: '界线',
+        englishTitle: 'Boundary',
+        image: 'ing/jiexian1.jpg',
+        medium: '布面综合材料 <span class="text-sm opacity-70">Mixed Media on Canvas</span>',
+        dimensions: '70 × 100 cm',
+        year: '2025',
+        series: '无题系列 <span class="text-sm opacity-70">Untitled Series</span>'
+      },
+      {
+        id: 'artwork11',
+        title: '空间断层',
+        englishTitle: 'Spatial Fault',
+        image: 'ing/kongjianduanc.jpg',
+        medium: '布面丙烯 <span class="text-sm opacity-70">Acrylic on Canvas</span>',
+        dimensions: '90 × 110 cm',
+        year: '2025',
+        series: '未知 <span class="text-sm opacity-70">Unknown</span>'
+      },
+      {
+        id: 'artwork12',
+        title: 'Alienation 13',
+        englishTitle: '异化 13',
+        image: 'ing/yihua13.jpg',
+        medium: '布面丙烯 <span class="text-sm opacity-70">Acrylic on Canvas</span>',
+        dimensions: '60 × 120 cm',
+        year: '2024',
+        series: 'Alienation系列 <span class="text-sm opacity-70">Alienation Series</span>'
+      },
+      {
+        id: 'artwork13',
+        title: 'Alienation 10',
+        englishTitle: '异化 10',
+        image: 'ing/yihu10.jpg',
+        medium: '布面丙烯 <span class="text-sm opacity-70">Acrylic on Canvas</span>',
+        dimensions: '80 × 120 cm',
+        year: '2024',
+        series: 'Alienation系列 <span class="text-sm opacity-70">Alienation Series</span>'
+      },
+      {
+        id: 'artwork14',
+        title: '温柔的刺 4',
+        englishTitle: 'Gentle Thorn 4',
+        image: 'ing/wenroudec4.jpg',
+        medium: '布面丙烯 <span class="text-sm opacity-70">Acrylic on Canvas</span>',
+        dimensions: '100 × 60 cm',
+        year: '2023',
+        series: '温柔的刺系列 <span class="text-sm opacity-70">Gentle Thorn Series</span>'
+      },
+      {
+        id: 'artwork15',
+        title: '可爱的骨头 1',
+        englishTitle: 'Lovely Bones 1',
+        image: 'ing/gutou1.jpg',
+        medium: '布面油画 <span class="text-sm opacity-70">Oil on Canvas</span>',
+        dimensions: '100 × 60 cm',
+        year: '2022',
+        series: '可爱的骨头系列 <span class="text-sm opacity-70">Lovely Bones Series</span>'
+      },
+      {
+        id: 'artwork16',
+        title: '塑料时代 6',
+        englishTitle: 'Plastic Age 6',
+        image: 'ing/sulliao6.jpg',
+        medium: '布面丙烯 <span class="text-sm opacity-70">Acrylic on Canvas</span>',
+        dimensions: '80 × 60 cm',
+        year: '2024',
+        series: '塑料时代系列 <span class="text-sm opacity-70">Plastic Age Series</span>'
+      },
+      {
+        id: 'artwork17',
+        title: '似梦似幻 1',
+        englishTitle: 'Dreamlike 1',
+        image: 'ing/simen1.jpg',
+        medium: '布面油画 <span class="text-sm opacity-70">Oil on Canvas</span>',
+        dimensions: '120 × 120 cm',
+        year: '2023',
+        series: '似梦似幻系列 <span class="text-sm opacity-70">Dreamlike Series</span>'
+      },
+      {
+        id: 'artwork18',
+        title: '可爱的骨头 3',
+        englishTitle: 'Lovely Bones 3',
+        image: 'ing/gutou3.jpg',
+        medium: '布面油画 <span class="text-sm opacity-70">Oil on Canvas</span>',
+        dimensions: '180 × 150 cm',
+        year: '2022',
+        series: '可爱的骨头系列 <span class="text-sm opacity-70">Lovely Bones Series</span>'
+      },
+      {
+        id: 'artwork19',
+        title: '珠光宝器 5',
+        englishTitle: 'Pearls and Gems 5',
+        image: 'ing/baopi5.jpg',
+        medium: '布面油画 <span class="text-sm opacity-70">Oil on Canvas</span>',
+        dimensions: '70 × 90 cm',
+        year: '2021',
+        series: '珠光宝器系列 <span class="text-sm opacity-70">Pearls and Gems Series</span>'
+      },
+      {
+        id: 'artwork20',
+        title: '塑料时代 10',
+        englishTitle: 'Plastic Age 10',
+        image: 'ing/suliao10.jpg',
+        medium: '布面丙烯 <span class="text-sm opacity-70">Acrylic on Canvas</span>',
+        dimensions: '80 × 80 cm',
+        year: '2024',
+        series: '塑料时代系列 <span class="text-sm opacity-70">Plastic Age Series</span>'
+      },
+      {
+        id: 'artwork21',
+        title: '肉身的异化 4',
+        englishTitle: 'Physical Alienation 4',
+        image: 'ing/rousen4.jpg',
+        medium: '布面丙烯 <span class="text-sm opacity-70">Acrylic on Canvas</span>',
+        dimensions: '60 × 50 cm',
+        year: '2024',
+        series: '肉身的异化系列 <span class="text-sm opacity-70">Physical Alienation Series</span>'
+      },
+      {
+        id: 'artwork22',
+        title: '肉身的异化 6',
+        englishTitle: 'Physical Alienation 6',
+        image: 'ing/rousen6.jpg',
+        medium: '布面丙烯 <span class="text-sm opacity-70">Acrylic on Canvas</span>',
+        dimensions: '50 × 60 cm',
+        year: '2024',
+        series: '肉身的异化系列 <span class="text-sm opacity-70">Physical Alienation Series</span>'
+      },
+      {
+        id: 'artwork23',
+        title: '塑料时代 5',
+        englishTitle: 'Plastic Age 5',
+        image: 'ing/suliao5.jpg',
+        medium: '布面丙烯 <span class="text-sm opacity-70">Acrylic on Canvas</span>',
+        dimensions: '70 × 50 cm',
+        year: '2024',
+        series: '塑料时代系列 <span class="text-sm opacity-70">Plastic Age Series</span>'
+      },
+      {
+        id: 'artwork24',
+        title: '一瞬间的光',
+        englishTitle: 'A Moment of Light',
+        image: 'ing/yunjianguang.jpg',
+        medium: '布面综合材料 <span class="text-sm opacity-70">Mixed Media on Canvas</span>',
+        dimensions: '70 × 90 cm',
+        year: '2025',
+        series: '未知 <span class="text-sm opacity-70">Unknown</span>'
+      },
+      {
+        id: 'artwork25',
+        title: 'BOOM',
+        englishTitle: 'BOOM',
+        image: 'ing/boom.jpg',
+        medium: '布面丙烯 <span class="text-sm opacity-70">Acrylic on Canvas</span>',
+        dimensions: '90 × 135 cm',
+        year: '2025',
+        series: '未知 <span class="text-sm opacity-70">Unknown</span>'
+      },
+      {
+        id: 'artwork26',
+        title: '塑料时代4',
+        englishTitle: 'Plastic Age 4',
+        image: 'ing/suliao4.jpg',
+        medium: '布面丙烯 <span class="text-sm opacity-70">Acrylic on Canvas</span>',
+        dimensions: '70 × 60 cm',
+        year: '2024',
+        series: '塑料时代 <span class="text-sm opacity-70">Plastic Age</span>'
+      },
+      {
+        id: 'artwork27',
+        title: '禁止入内',
+        englishTitle: 'No Entry',
+        image: 'ing/jingzirn.jpg',
+        medium: '布面综合材料 <span class="text-sm opacity-70">Mixed Media on Canvas</span>',
+        dimensions: '90 × 120 cm',
+        year: '2025',
+        series: '未知 <span class="text-sm opacity-70">Unknown</span>'
+      },
+      {
+        id: 'artwork28',
+        title: 'Fight !',
+        englishTitle: 'Fight !',
+        image: 'ing/fight.jpg',
+        medium: '布面综合材料 <span class="text-sm opacity-70">Mixed Media on Canvas</span>',
+        dimensions: '150 × 120 cm',
+        year: '2025',
+        series: '未知 <span class="text-sm opacity-70">Unknown</span>'
+      },
+      {
+        id: 'artwork29',
+        title: '温柔的刺2',
+        englishTitle: 'Gentle Thorn 2',
+        image: 'ing/chi2.jpg',
+        medium: '布面丙烯 <span class="text-sm opacity-70">Acrylic on Canvas</span>',
+        dimensions: '70 × 60 cm',
+        year: '2023',
+        series: '温柔的刺 <span class="text-sm opacity-70">Gentle Thorn</span>'
+      },
+      {
+        id: 'artwork30',
+        title: 'Alienation 5',
+        englishTitle: 'Alienation 5',
+        image: 'ing/yihua5.jpg',
+        medium: '布面丙烯 <span class="text-sm opacity-70">Acrylic on Canvas</span>',
+        dimensions: '70 × 100 cm',
+        year: '2024',
+        series: '异化 <span class="text-sm opacity-70">Alienation</span>'
+      },
+      {
+        id: 'artwork31',
+        title: 'Alienation 7',
+        englishTitle: 'Alienation 7',
+        image: 'ing/yihua7.jpg',
+        medium: '布面丙烯 <span class="text-sm opacity-70">Acrylic on Canvas</span>',
+        dimensions: '70 × 100 cm',
+        year: '2024',
+        series: '异化 <span class="text-sm opacity-70">Alienation</span>'
+      },
+      {
+        id: 'artwork32',
+        title: '肉身的异化12',
+        englishTitle: 'Fleshly Alienation 12',
+        image: 'ing/rousen12.jpg',
+        medium: '布面丙烯 <span class="text-sm opacity-70">Acrylic on Canvas</span>',
+        dimensions: '40 × 40 cm',
+        year: '2024',
+        series: '肉身的异化 <span class="text-sm opacity-70">Fleshly Alienation</span>'
+      },
+      {
+        id: 'artwork33',
+        title: '灿烂的心',
+        englishTitle: 'Brilliant Heart',
+        image: 'ing/chanlandrxing.jpg',
+        medium: '布面丙烯 <span class="text-sm opacity-70">Acrylic on Canvas</span>',
+        dimensions: '100 × 100 cm',
+        year: '2023',
+        series: '未知 <span class="text-sm opacity-70">Unknown</span>'
+      },
+      {
+        id: 'artwork34',
+        title: '王位',
+        englishTitle: 'Throne',
+        image: 'ing/wangwei.jpg',
+        medium: '布面丙烯 <span class="text-sm opacity-70">Acrylic on Canvas</span>',
+        dimensions: '100 × 100 cm',
+        year: '2023',
+        series: '未知 <span class="text-sm opacity-70">Unknown</span>'
+      },
+      {
+        id: 'artwork35',
+        title: '金马',
+        englishTitle: 'Golden Horse',
+        image: 'ing/jingma.jpg',
+        medium: '布面综合材料 <span class="text-sm opacity-70">Mixed Media on Canvas</span>',
+        dimensions: '20 × 30 cm',
+        year: '2026',
+        series: '未知 <span class="text-sm opacity-70">Unknown</span>'
+      },
+      {
+        id: 'artwork36',
+        title: '杀年猪!',
+        englishTitle: 'Slaughter the New Year Pig!',
+        image: 'ing/salianzu.jpg',
+        medium: '布面综合材料 <span class="text-sm opacity-70">Mixed Media on Canvas</span>',
+        dimensions: '150 × 180 cm',
+        year: '2025',
+        series: '未知 <span class="text-sm opacity-70">Unknown</span>'
+      },
+      {
+        id: 'artwork37',
+        title: '珠光宝器1',
+        englishTitle: 'Pearl and Treasure 1',
+        image: 'ing/baoqi1.jpg',
+        medium: '布面油画 <span class="text-sm opacity-70">Oil on Canvas</span>',
+        dimensions: '80 × 60 cm',
+        year: '2021',
+        series: '珠光宝器 <span class="text-sm opacity-70">Pearl and Treasure</span>'
+      },
+      {
+        id: 'artwork38',
+        title: '可爱的骨头4',
+        englishTitle: 'Lovely Bones 4',
+        image: 'ing/gutou4.jpg',
+        medium: '布面油画 <span class="text-sm opacity-70">Oil on Canvas</span>',
+        dimensions: '180 × 150 cm',
+        year: '2022',
+        series: '可爱的骨头 <span class="text-sm opacity-70">Lovely Bones</span>'
+      },
+      {
+        id: 'artwork39',
+        title: '无题·1',
+        englishTitle: 'Untitled·1',
+        image: 'ing/wuti1.png',
+        medium: '布面 <span class="text-sm opacity-70">On Canvas</span>',
+        dimensions: '40 × 50 cm × 2',
+        year: '2025',
+        series: '未知 <span class="text-sm opacity-70">Unknown</span>'
+      },
+      {
+        id: 'artwork40',
+        title: '星光之舞',
+        englishTitle: 'Dance of Starlight',
+        image: 'ing/xingguang.jpg',
+        medium: '布面丙烯 <span class="text-sm opacity-70">Acrylic on Canvas</span>',
+        dimensions: '100 × 100 cm',
+        year: '2023',
+        series: '未知 <span class="text-sm opacity-70">Unknown</span>'
+      },
+      {
+        id: 'artwork41',
+        title: '比翼',
+        englishTitle: 'Side by Side',
+        image: 'ing/biyi.jpg',
+        medium: '布面丙烯 <span class="text-sm opacity-70">Acrylic on Canvas</span>',
+        dimensions: '100 × 100 cm',
+        year: '2023',
+        series: '未知 <span class="text-sm opacity-70">Unknown</span>'
+      },
+      {
+        id: 'artwork42',
+        title: '可爱的骨头·花好月圆',
+        englishTitle: 'Lovely Bones · Perfect Union',
+        image: 'ing/yeuyuan.jpg',
+        medium: '布面油画 <span class="text-sm opacity-70">Oil on Canvas</span>',
+        dimensions: '120 × 120 cm',
+        year: '2022',
+        series: '可爱的骨头 <span class="text-sm opacity-70">Lovely Bones</span>'
+      },
+      {
+        id: 'artwork43',
+        title: '似梦似幻6',
+        englishTitle: 'Like a Dream 6',
+        image: 'ing/shimeng6.jpg',
+        medium: '布面油画 <span class="text-sm opacity-70">Oil on Canvas</span>',
+        dimensions: '120 × 120 cm',
+        year: '2023',
+        series: '似梦似幻 <span class="text-sm opacity-70">Like a Dream</span>'
+      },
+      {
+        id: 'artwork44',
+        title: '塑料时代2',
+        englishTitle: 'Plastic Age 2',
+        image: 'ing/suliao2.jpg',
+        medium: '布面丙烯 <span class="text-sm opacity-70">Acrylic on Canvas</span>',
+        dimensions: '60 × 50 cm',
+        year: '2023',
+        series: '塑料时代 <span class="text-sm opacity-70">Plastic Age</span>'
+      },
+      {
+        id: 'artwork45',
+        title: '肉身的异化2',
+        englishTitle: 'Alienation of the Flesh 2',
+        image: 'ing/rousen2.jpg',
+        medium: '布面丙烯 <span class="text-sm opacity-70">Acrylic on Canvas</span>',
+        dimensions: '40 × 57 cm',
+        year: '2024',
+        series: '肉身的异化 <span class="text-sm opacity-70">Alienation of the Flesh</span>'
+      },
+      {
+        id: 'artwork46',
+        title: '肉身的异化7',
+        englishTitle: 'Alienation of the Flesh 7',
+        image: 'ing/rousheng7.jpg',
+        medium: '布面丙烯 <span class="text-sm opacity-70">Acrylic on Canvas</span>',
+        dimensions: '50 × 50 cm',
+        year: '2024',
+        series: '肉身的异化 <span class="text-sm opacity-70">Alienation of the Flesh</span>'
+      },
+      {
+        id: 'artwork47',
+        title: '化蝶',
+        englishTitle: 'Transformation into Butterfly',
+        image: 'ing/huadei.jpg',
+        medium: '布面丙烯 <span class="text-sm opacity-70">Acrylic on Canvas</span>',
+        dimensions: '100 × 100 cm',
+        year: '2023',
+        series: '未知 <span class="text-sm opacity-70">Unknown</span>'
+      },
+      {
+        id: 'artwork48',
+        title: '跑马',
+        englishTitle: 'Running Horse',
+        image: 'ing/paoma.jpg',
+        medium: '布面综合材料 <span class="text-sm opacity-70">Mixed Media on Canvas</span>',
+        dimensions: '150 × 100 cm',
+        year: '2025',
+        series: '未知 <span class="text-sm opacity-70">Unknown</span>'
+      },
+      {
+        id: 'artwork49',
+        title: '火火火',
+        englishTitle: 'Fire Fire Fire',
+        image: 'ing/huohuo.jpg',
+        medium: '布面综合材料 <span class="text-sm opacity-70">Mixed Media on Canvas</span>',
+        dimensions: '60 × 80 cm',
+        year: '2025',
+        series: '未知 <span class="text-sm opacity-70">Unknown</span>'
+      },
+      {
+        id: 'artwork50',
+        title: '伊甸园',
+        englishTitle: 'Garden of Eden',
+        image: 'ing/yidianyuan.png',
+        medium: '布面综合材料 <span class="text-sm opacity-70">Mixed Media on Canvas</span>',
+        dimensions: '40 × 40 cm × 4',
+        year: '2025',
+        series: '未知 <span class="text-sm opacity-70">Unknown</span>'
+      },
+      {
+        id: 'artwork51',
+        title: '它像一朵云',
+        englishTitle: 'It\'s Like a Cloud',
+        image: 'ing/taxiangyun.png',
+        medium: '布面综合材料 <span class="text-sm opacity-70">Mixed Media on Canvas</span>',
+        dimensions: '40 × 60 cm × 4',
+        year: '2025',
+        series: '未知 <span class="text-sm opacity-70">Unknown</span>'
+      },
+      {
+        id: 'artwork52',
+        title: '幻马',
+        englishTitle: 'Phantom Horse',
+        image: 'ing/huanma.jpg',
+        medium: '布面综合材料 <span class="text-sm opacity-70">Mixed Media on Canvas</span>',
+        dimensions: '60 × 120 cm',
+        year: '2025',
+        series: '未知 <span class="text-sm opacity-70">Unknown</span>'
+      },
+      {
+        id: 'artwork53',
+        title: '流向机制',
+        englishTitle: 'Flow Mechanism',
+        image: 'ing/liuxiang.jpg',
+        medium: '布面综合材料 <span class="text-sm opacity-70">Mixed Media on Canvas</span>',
+        dimensions: '100 × 120 cm',
+        year: '2025',
+        series: '未知 <span class="text-sm opacity-70">Unknown</span>'
+      },
+      {
+        id: 'artwork54',
+        title: '你将飞去哪',
+        englishTitle: 'Where Will You Fly',
+        image: 'ing/feiquna.jpg',
+        medium: '布面综合材料 <span class="text-sm opacity-70">Mixed Media on Canvas</span>',
+        dimensions: '80 × 100 cm',
+        year: '2025',
+        series: '未知 <span class="text-sm opacity-70">Unknown</span>'
+      },
+      {
+        id: 'artwork55',
+        title: '偷心',
+        englishTitle: 'Stolen Heart',
+        image: 'ing/touxing.jpg',
+        medium: '布面丙烯 <span class="text-sm opacity-70">Acrylic on Canvas</span>',
+        dimensions: '70 × 60 cm',
+        year: '2025',
+        series: '未知 <span class="text-sm opacity-70">Unknown</span>'
+      },
+      {
+        id: 'artwork56',
+        title: '这是一条鱼',
+        englishTitle: 'This is a Fish',
+        image: 'ing/yitiaoyu.png',
+        medium: '布面综合材料 <span class="text-sm opacity-70">Mixed Media on Canvas</span>',
+        dimensions: '70 × 50 cm-20 × 50 cm',
+        year: '2026',
+        series: '未知 <span class="text-sm opacity-70">Unknown</span>'
+      },
+       {
+        id: 'artwork57',
+        title: '肉',
+        englishTitle: 'Meat',
+        image: 'ing/rou.png',
+        medium: '布面综合材料 <span class="text-sm opacity-70">Mixed Media on Canvas</span>',
+        dimensions: '120 × 120 cm',
+        year: '2026',
+        series: '伤痕系列 <span class="text-sm opacity-70">Untitled Series</span>'
+      },
+    ];
+
+    // Configuration for views
+    const featuredIds = ['artwork1', 'artwork2', 'artwork3', 'artwork4', 'artwork5', 'artwork6'];
+    const relatedWorksMap = {
+      'managed-viewing': ['artwork2', 'artwork9', 'artwork1'],
+      'interrupted-viewing': ['artwork28', 'artwork1', 'artwork10'],
+      'alienation-series': ['artwork6', 'artwork8', 'artwork7']
+    };
+
+    // --- DOM Elements ---
+    const galleryGrid = document.getElementById('gallery-grid');
+    const featuredGrid = document.getElementById('featured-grid');
+    const navbar = document.getElementById('navbar');
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    // Modal Elements
+    const artworkModal = document.getElementById('artworkModal');
+    const modalContent = document.getElementById('modalContent');
+    const modalImage = document.getElementById('modalImage');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalEnglishTitle = document.getElementById('modalEnglishTitle');
+    const modalMedium = document.getElementById('modalMedium');
+    const modalDimensions = document.getElementById('modalDimensions');
+    const modalYear = document.getElementById('modalYear');
+    const modalSeries = document.getElementById('modalSeries');
+    const prevBtn = document.getElementById('prevArtworkBtn');
+    const nextBtn = document.getElementById('nextArtworkBtn');
+
+    // Viewer Elements
+    const imageViewer = document.getElementById('imageViewer');
+    const viewerImage = document.getElementById('viewerImage');
+
+    let currentArtworkIndex = -1;
+
+    // --- Initialization ---
+    document.addEventListener('DOMContentLoaded', () => {
+      renderGallery();
+      renderFeatured();
+      setupEventListeners();
+    });
+
+    // --- View Switching Logic ---
+    function switchView(viewName) {
+      // Hide all views
+      document.querySelectorAll('.view-section').forEach(el => {
+        el.classList.remove('active');
+      });
+      
+      // Show target view
+      const targetView = document.getElementById(`view-${viewName}`);
+      if (targetView) {
+        targetView.classList.add('active');
+        // Reset scroll for new view if needed, but usually handled by button click
+      }
+
+      // Update Nav Active State
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const span = btn.querySelector('span.absolute');
+        if (btn.dataset.target === viewName) {
+          if(span) span.classList.add('w-full');
+          btn.classList.add('text-primary', 'font-medium');
+        } else {
+          if(span) span.classList.remove('w-full');
+          btn.classList.remove('text-primary', 'font-medium');
+        }
+      });
+
+      // Close mobile menu if open
+      if (!mobileMenu.classList.contains('hidden')) {
+        toggleMobileMenu();
+      }
+    }
+
+    function scrollToSection(sectionId) {
+      // Ensure we are on home page first
+      const homeSection = document.getElementById('view-home');
+      if (!homeSection.classList.contains('active')) {
+        switchView('home');
+        // Small delay to allow DOM to render before scrolling
+        setTimeout(() => {
+          const target = document.getElementById(sectionId);
+          if (target) {
+            window.scrollTo({
+              top: target.offsetTop - 100,
+              behavior: 'smooth'
+            });
+          }
+        }, 100);
+      } else {
+        const target = document.getElementById(sectionId);
+        if (target) {
+          window.scrollTo({
+            top: target.offsetTop - 100,
+            behavior: 'smooth'
+          });
+        }
+      }
+    }
+
+    function showPublicationDetail(detailId) {
+      switchView('publication-detail');
+      window.scrollTo(0, 0);
+      
+      // Hide all contents inside detail view
+      document.querySelectorAll('.publication-content').forEach(el => {
+        el.classList.add('hidden');
+      });
+      
+      // Show specific content
+      const target = document.getElementById(`pub-${detailId}`);
+      if (target) {
+        target.classList.remove('hidden');
+        // Render related works if not already rendered
+        const relatedContainer = target.querySelector('[id^="related-works-"]');
+        if (relatedContainer && relatedContainer.children.length === 0) {
+           renderRelatedWorks(detailId, relatedContainer);
+        }
+      }
+    }
+
+    function renderRelatedWorks(pubKey, container) {
+      const ids = relatedWorksMap[pubKey];
+      if (!ids) return;
+      
+      container.innerHTML = ids.map(id => {
+        const art = artworksData.find(a => a.id === id);
+        if (!art) return '';
+        return `
+          <div class="group cursor-pointer overflow-hidden rounded bg-gray-100 aspect-square relative" onclick="openArtworkById('${art.id}')">
+            <img src="${art.image}" alt="${art.title}" class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjVmNWY1Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkltYWdlIE5vdCBGb3VuZDwvdGV4dD48L3N2Zz4='">
+            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+               <p class="text-white text-sm">${art.title}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- Render Functions ---
+    function renderGallery() {
+      galleryGrid.innerHTML = artworksData.map((art, index) => `
+        <div class="group fade-in animate-fade-in" style="animation-delay: ${index * 0.03}s">
+          <div class="overflow-hidden mb-4 cursor-pointer bg-gray-100 aspect-[4/5] relative" onclick="openArtworkModal(${index})">
+            <img src="${art.image}" 
+                 alt="${art.title}" 
+                 loading="lazy"
+                 onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjUwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjVmNWY1Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkltYWdlIE5vdCBGb3VuZDwvdGV4dD48L3N2Zz4='"
+                 class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-110 group-hover:rotate-1">
+            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300"></div>
+          </div>
+          <div class="space-y-1">
+            <h3 class="text-lg font-medium group-hover:text-primary/80 transition-colors cursor-pointer" onclick="openArtworkModal(${index})">
+              ${art.title} 
+              ${art.englishTitle ? `<span class="text-xs opacity-60 font-normal ml-1">${art.englishTitle}</span>` : ''}
+            </h3>
+            <p class="text-sm text-primary/60">
+              ${art.medium.replace(/<[^>]*>/g, '')} | ${art.year}
+            </p>
+            <button onclick="openArtworkModal(${index})" class="text-xs uppercase tracking-widest border-b border-transparent hover:border-primary/50 pb-0.5 transition-all mt-2 opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 duration-300">
+              View Details <i class="fa fa-arrow-right ml-1"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderFeatured() {
+      featuredGrid.innerHTML = featuredIds.map(id => {
+        const art = artworksData.find(a => a.id === id);
+        if (!art) return '';
+        const index = artworksData.indexOf(art);
+        return `
+          <div class="group">
+            <div class="overflow-hidden mb-4 cursor-pointer bg-gray-100 aspect-[4/5]" onclick="openArtworkModal(${index})">
+              <img src="${art.image}" alt="${art.title}" loading="lazy" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjUwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjVmNWY1Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkltYWdlIE5vdCBGb3VuZDwvdGV4dD48L3N2Zz4='" class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
+            </div>
+            <h3 class="text-lg font-medium mb-1">${art.title} <span class="text-xs opacity-70">${art.englishTitle}</span></h3>
+            <p class="text-sm text-primary/70 mb-3">${art.medium.replace(/<[^>]*>/g, '')} | ${art.year}</p>
+            <button onclick="openArtworkModal(${index})" class="text-sm hover:text-primary/70 transition-colors">
+              查看作品 <i class="fa fa-long-arrow-right ml-2"></i>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- Event Listeners ---
+    function setupEventListeners() {
+      // Navbar Scroll Effect
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+          navbar.classList.add('shadow-md');
+        } else {
+          navbar.classList.remove('shadow-md');
+        }
+      });
+
+      // Mobile Menu Toggle
+      menuToggle.addEventListener('click', toggleMobileMenu);
+
+      // Keyboard Navigation for Modals
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!imageViewer.classList.contains('hidden')) {
+            closeImageViewer();
+          } else if (!artworkModal.classList.contains('hidden')) {
+            closeArtworkModal();
+          }
+        }
+        
+        if (!artworkModal.classList.contains('hidden')) {
+          if (e.key === 'ArrowLeft') navigateArtwork(-1);
+          if (e.key === 'ArrowRight') navigateArtwork(1);
+        }
+      });
+    }
+
+    function toggleMobileMenu() {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        menuToggle.innerHTML = '<i class="fa fa-times"></i>';
+      } else {
+        mobileMenu.classList.add('hidden');
+        menuToggle.innerHTML = '<i class="fa fa-bars"></i>';
+      }
+    }
+
+    // --- Modal Logic ---
+    function openArtworkModal(index) {
+      if (index < 0 || index >= artworksData.length) return;
+      
+      currentArtworkIndex = index;
+      updateModalContent(artworksData[index]);
+      
+      showModalUI();
+    }
+
+    function openArtworkById(id) {
+      const index = artworksData.findIndex(a => a.id === id);
+      if (index !== -1) {
+        openArtworkModal(index);
+      }
+    }
+
+    function updateModalContent(art) {
+      modalImage.src = art.image;
+      modalImage.alt = art.title;
+      modalTitle.textContent = art.title;
+      modalEnglishTitle.textContent = art.englishTitle || '';
+      modalMedium.innerHTML = art.medium;
+      modalDimensions.textContent = art.dimensions;
+      modalYear.textContent = art.year;
+      modalSeries.innerHTML = art.series;
+      updateNavigationButtons();
+    }
+
+    function showModalUI() {
+      artworkModal.classList.remove('hidden');
+      // Small delay to allow display:block to apply before opacity transition
+      setTimeout(() => {
+        artworkModal.classList.remove('opacity-0');
+        modalContent.classList.remove('scale-95');
+        modalContent.classList.add('scale-100');
+      }, 10);
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeArtworkModal() {
+      artworkModal.classList.add('opacity-0');
+      modalContent.classList.remove('scale-100');
+      modalContent.classList.add('scale-95');
+      
+      setTimeout(() => {
+        artworkModal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }, 300);
+    }
+
+    function navigateArtwork(direction) {
+      const newIndex = currentArtworkIndex + direction;
+      if (newIndex >= 0 && newIndex < artworksData.length) {
+        // Fade out slightly for transition effect
+        modalContent.style.opacity = '0.8';
+        setTimeout(() => {
+          currentArtworkIndex = newIndex;
+          updateModalContent(artworksData[newIndex]);
+          modalContent.style.opacity = '1';
+        }, 150);
+      }
+    }
+
+    function updateNavigationButtons() {
+      prevBtn.style.display = currentArtworkIndex > 0 ? 'block' : 'none';
+      nextBtn.style.display = currentArtworkIndex < artworksData.length - 1 ? 'block' : 'none';
+    }
+
+    // --- Image Viewer Logic ---
+    function openImageViewer(src) {
+      viewerImage.src = src;
+      imageViewer.classList.remove('hidden');
+      setTimeout(() => {
+        imageViewer.classList.remove('opacity-0');
+      }, 10);
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeImageViewer() {
+      imageViewer.classList.add('opacity-0');
+      setTimeout(() => {
+        imageViewer.classList.add('hidden');
+        // Only restore scroll if detail modal is also closed
+        if (artworkModal.classList.contains('hidden')) {
+          document.body.style.overflow = '';
+        }
+      }, 300);
+    }
+  </script>
+</body>
+</html>
